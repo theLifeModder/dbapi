@@ -1,0 +1,27 @@
+name: CI
+
+# Runs on every change to the repository: any branch, any tag, any pull request.
+on:
+  push:
+    branches: ["**"]
+    tags: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} (Linux container)
+    runs-on: ubuntu-latest
+    container: python:${{ matrix.python }}-slim
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements-dev.txt
+      - name: Pytest with coverage (fails under 95%)
+        run: python -m pytest --cov=. --cov-report=term-missing --cov-fail-under=95
+      - name: Bash smoke test
+        run: bash test.sh

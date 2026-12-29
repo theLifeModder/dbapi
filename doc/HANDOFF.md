@@ -310,49 +310,49 @@ them against a clean checkout of the tag before changing the program.
 ### Next work, in suggested order
 
 1. **Restructure the source without breaking callers.**
-   - [ ] Inventory actual downstream import paths, CLI commands and current
+   - [x] Inventory actual downstream import paths, CLI commands and current
      flags. Capture compatibility tests before moving modules.
-   - [ ] Decide a stable package layout for the engine, codec, CLI,
+   - [x] Decide a stable package layout for the engine, codec, CLI,
      schemas, tests and examples. Keep the reserved project directories.
-   - [ ] Agree on a module entry point for `python3 -m …` and preserve the
+   - [x] Agree on a module entry point for `python3 -m …` and preserve the
      existing `db.py` invocation or provide an explicit transition.
-   - [ ] Keep CLI argument parsing out of the engine and move any remaining
+   - [x] Keep CLI argument parsing out of the engine and move any remaining
      consumer policy to explicit integration hooks owned by the consumer.
-   - [ ] Update imports, paths and the two READMEs together. Test from an
+   - [x] Update imports, paths and the two READMEs together. Test from an
      unrelated working directory, a path containing spaces and a fresh clone.
 2. **Complete generic schema support.**
-   - [ ] Review whether `port` should stay as an optional reusable validator.
+   - [x] Review whether `port` should stay as an optional reusable validator.
      Ensure ordinary consumer fields never receive launcher defaults.
-   - [ ] Replace literal prose separator handling with a documented,
+   - [x] Replace literal prose separator handling with a documented,
      backward-compatible scheme. Test CR, LF, quotes, backslashes, Unicode,
      the default separator, arbitrary separators and reserved list syntax.
-   - [ ] Validate schema containers, aliases, types, target names, headers,
+   - [x] Validate schema containers, aliases, types, target names, headers,
      defaults and conflicting definitions with actionable errors.
-   - [ ] Define how to handle multiple links to the same target, empty scalar
+   - [x] Define how to handle multiple links to the same target, empty scalar
      references, dotted keys, missing targets and duplicate IDs in hand-edited
      files. Keep field paths and member paths covered by regression tests.
-   - [ ] Move the original application's schema outside the shared source
+   - [x] Move the original application's schema outside the shared source
      boundary in its own integration change if the consumer still vendors it.
      Update every consumer path, documentation link and fixture together.
 3. **Initialize a database safely.**
-   - [ ] Design an explicit initialization operation that reads a schema,
+   - [x] Design an explicit initialization operation that reads a schema,
      creates the data directory and missing tables, and handles optional
      headers. No `init` command exists today.
-   - [ ] Validate all names before writing. Reject paths escaping the data
+   - [x] Validate all names before writing. Reject paths escaping the data
      directory and unsafe symlinks. Keep existing files, permissions and
      data intact. Re-running initialization must be harmless.
-   - [ ] Test empty, partially populated, malformed, read-only, concurrent
+   - [x] Test empty, partially populated, malformed, read-only, concurrent
      and interrupted setup. Document migration separately from creation.
 4. **Strengthen the standalone test suite.**
-   - [ ] Add an independent Python test suite alongside the Bash checks.
+   - [x] Add an independent Python test suite alongside the Bash checks.
      Cover both CLI and engine with fresh temporary directories.
-   - [ ] Exercise simultaneous readers and writers, atomic replacement
+   - [x] Exercise simultaneous readers and writers, atomic replacement
      failures, missing final newlines, invalid rows, permission preservation
      and cleanup after errors. Decide when CLI reads should take shared locks.
    - [ ] Check packaged archives, empty project directories, executable
      bits, Python versions and actual macOS behavior. Windows requires
      a separate locking and file replacement strategy.
-   - [ ] Add CI using only standalone fixtures. Keep downstream application
+   - [x] Add CI using only standalone fixtures. Keep downstream application
      tests out of the standalone distribution.
 5. **Integrate the owner's installer when its interface exists.**
    - [ ] The original audit suggested `pyproject.toml` and a `dbapi` command.
@@ -370,12 +370,17 @@ them against a clean checkout of the tag before changing the program.
    - [ ] Verify the wrapper before documenting an installer command.
      Longer term the installer is intended to support multiple languages.
 6. **Finish contributor onboarding.**
-   - [ ] Add a focused `AGENTS.md` after the new layout is agreed. Include
+   - [x] Add a focused `AGENTS.md` after the new layout is agreed. Include
      the command matrix, tests, integration boundaries and release procedure.
-   - [ ] Keep examples executable and current. Document any new defaults,
+   - [x] Keep examples executable and current. Document any new defaults,
      migration steps, compatibility policy and source organization.
    - [ ] Ask the owner about licensing before assigning distribution terms.
      No license is implied by these notes.
+
+> **0.3.0 status:** items 1–4 and the `AGENTS.md` part of item 6 are done (see
+> [implementation.README.md](implementation.README.md)); the installer wrapper (item 5),
+> the licensing question and macOS/archive checks remain open. 0.3.0 also added the
+> full DBMS feature set listed in the README checklist.
 
 ### Later roadmap, separate from this migration
 
