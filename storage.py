@@ -66,7 +66,7 @@ class Layout:
             raise ValueError("Ambiguous field boundary or reserved header")
         return line
 
-    def decode(self, line, *, legacy=False):
+    def decode(self, line):
         cells = line.rstrip("\r\n").split(self.sep)
         if len(cells) != len(self.fields):
             raise ValueError(f"Expected {len(self.fields)} fields, found {len(cells)}")
@@ -80,7 +80,7 @@ class Layout:
                 obj[name] = items
             elif kind == "prose":
                 obj[name] = json.loads('"' + cell + '"')
-            elif kind == "port" and not legacy:
+            elif kind == "port":
                 obj[name] = self.pack(kind, cell)
             else:
                 obj[name] = cell

@@ -59,6 +59,21 @@ with db.lock(True):
     db.save_locked("notes.txt", {"id": "n1", "message": "updated"}, replace=True)
 with db.lock(False):
     assert db.query("objects.notes.n1.message") == "updated"
+
+# A consumer with a port field should never inherit application defaults.
+device_schema = Path("devices.json")
+device_schema.write_text(json.dumps({"delimiter": " | ", "tables": {
+    "devices.db": {"id": "text", "port": "port"}}}))
+Path("devices.db").touch()
+devices = Database(Path.cwd(), device_schema)
+try:
+    devices.add("devices.db", {"id": "server"})
+except ValueError as exc:
+    assert "port" in str(exc)
+else:
+    raise AssertionError("An omitted port must not be assigned automatically")
+devices.add("devices.db", {"id": "server", "port": 4321})
+assert devices.get("devices.db", "server", "port") == "4321"
 PY
 [[ $(dbapi --data-dir . --schema notes.json get notes n1 message) == updated ]]
 echo PASS

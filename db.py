@@ -11,7 +11,7 @@ if __package__:
 else:
     from database import Database
 
-HERE = Path(__file__).resolve().parent
+EXAMPLE = Path(__file__).resolve().parent / "example"
 
 
 def output(value):
@@ -23,9 +23,11 @@ def output(value):
 
 @click.group()
 @click.option("--data-dir", type=click.Path(exists=True, file_okay=False, path_type=Path),
-              default=HERE.parent / "tables", envvar=["DBAPI_DATA_DIR", "MLC_DATA_DIR"])
+              default=EXAMPLE / "tables", envvar="DBAPI_DATA_DIR",
+              help="Existing directory of tables. Defaults to example/tables. Set DBAPI_DATA_DIR to override.")
 @click.option("--schema", type=click.Path(exists=True, dir_okay=False, path_type=Path),
-              default=HERE / "schema.json", envvar=["DBAPI_SCHEMA", "MLC_SCHEMA"])
+              default=EXAMPLE / "schema.json", envvar="DBAPI_SCHEMA",
+              help="JSON layout file. Defaults to example/schema.json. Set DBAPI_SCHEMA to override.")
 @click.pass_context
 def cli(ctx, data_dir, schema):
     """Read and append records. TABLE accepts a filename or schema alias."""

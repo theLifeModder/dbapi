@@ -10,10 +10,8 @@ from pathlib import Path
 
 if __package__:
     from .storage import Layout
-    from .project.bin import launchers
 else:
     from storage import Layout
-    from project.bin import launchers
 
 
 def rows(stream, layout):
@@ -32,7 +30,6 @@ class Database:
         self.root = root
         self.aliases = config.get("aliases", {})
         self.layouts = {name: Layout(config, name) for name in config["tables"]}
-        launchers.upgrade(self)
 
     def resolve(self, name):
         table = self.aliases.get(name, name)
@@ -69,7 +66,6 @@ class Database:
     def save_locked(self, table, obj, replace=False):
         """Caller holds the directory lock. Preserve headers and untouched rows."""
         layout = self.layouts[table]
-        obj = launchers.with_port(self, table, obj)
         record = layout.encode(obj)
         path = self.open_table_path(table)
         lines = path.read_text(encoding="utf-8").split("\n")

@@ -86,6 +86,29 @@ detaches the startup and write hooks, and selects the example by default.
 Do not copy the parent's Git metadata, workflow files, credentials, runtime
 data or unrelated commits into this repository.
 
+### Verified snapshot mapping
+
+These pairs identify the exact snapshots re-rooted for this repository.
+For each pair the original database subtree and the child root have the
+same Git tree ID, including executable bits. Author and committer metadata
+also agree.
+
+| Parent | Child | Git tree |
+| --- | --- | --- |
+| `b56f91034c29` | `62f2487b0652` | `8fbfbb84653b` |
+| `59dcbe9ad346` | `391a720ec3a7` | `11033b78e052` |
+| `00e9ef6ed83a` | `cb18f4804210` | `74839e92fb5a` |
+| `5dc499310cb6` | `2df1293bc433` | `04d9e93b107c` |
+| `ec92ceb11a9f` | `c6ffbe1424e8` | `a5f738c05739` |
+| `c064475fc386` | `cc81a82192a7` | `76ff6e58e591` |
+| `4df8a1d92712` | `22834ab5b5fb` | `c10c5039f052` |
+| `e266a5b37edb` | `89208173efe2` | `a3d2c9f640a5` |
+| `578755447ba5` | `4698da461ff9` | `f964a2cad236` |
+
+The next commit is the independence release. It keeps the generic port
+validator and drops the application's missing-port rule and legacy
+decoder bypass. Its stock CLI ignores the original application's variables.
+
 ## Source map
 
 | Path | Responsibility |
