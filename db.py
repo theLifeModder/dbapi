@@ -366,7 +366,7 @@ def rename_table(db, table, new):
 @click.argument("name")
 @click.argument("kind", metavar="TYPE")
 @click.option("--default", "default", help="JSON default for existing and future records.")
-@click.option("--position", type=click.IntRange(min=1), help="Zero-based index is not used. Position 1 is after the first field.")
+@click.option("--position", type=click.IntRange(min=1), help="Index of the new field in the table (1 places it right after id). Default: append.")
 @click.pass_obj
 def add_column(db, table, name, kind, default, position):
     """Add a field and fill it in every existing record."""
